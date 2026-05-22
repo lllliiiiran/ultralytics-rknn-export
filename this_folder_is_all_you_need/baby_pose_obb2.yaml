@@ -1,0 +1,41 @@
+# Train/val/test sets as 1) dir: path/to/imgs, 2) file: path/to/imgs.txt, or 3) list: [path/to/imgs1, path/to/imgs2, ..]
+# path: e:/obb_datasets_4_17/yolo_pose_obb416_split # dataset root dir
+path: E:/all_datasets_5_13
+train: train_yolo_obb  # train images (relative to 'path') 128 images
+val: val_yolo_obb # val images (relative to 'path') 128 images
+#test: images/test # test images (optional)
+
+# Classes
+# YOLO cls_id（0-based 顺序）与标注工具 JSON Label ID 的对应关系：
+#   人脸类（原 baby_face_obb.yaml，JSON ID 1-10）
+#   身体类（新增，JSON ID 12-21，JSON 中 ID 11 为保留空位）
+# cls_id -> class_name -> JSON Label ID（由 yolo_obb_to_json_pose.py 查表完成）
+names:
+  # -------- 人脸类（JSON ID 1-10）--------
+  0: eye
+  1: eye_close
+  2: eye_open
+  3: mouth
+  4: nose
+  5: ear
+  6: forehead
+  7: front_head
+  8: side_head
+  9: top_head
+  # -------- 身体类（JSON ID 12-21，ID 11 为保留空位）--------
+  10: label11
+  11: baby_hand
+  12: baby_chin
+  13: baby_chest
+  14: baby_foot
+  15: baby_leg
+  16: baby_full_body
+  17: baby_coverd_full_body
+  18: baby_hat
+  19: baby_blinder
+  20: baby_arm
+  21: parents_hand
+  22: parents_body
+  23: supine
+  24: prone
+  25: lateral
